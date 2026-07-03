@@ -1,8 +1,8 @@
 version: "3.9"
 
 services:
-  xiomara:
-    image: ghcr.io/xiomara-273/app-landing:3.0.0
+  anthony:
+    image: ghcr.io/20anthony/app-landing:3.0.0
     networks:
       - traefik-public
 
@@ -16,16 +16,16 @@ services:
 
       labels:
         - "traefik.enable=true"
-        - "traefik.http.routers.xiomara.entrypoints=http"
-        - "traefik.http.routers.xiomara.rule=Host(`xiomara.byronrm.com`)"
-        - "traefik.http.middlewares.xiomara-https-redirect.redirectscheme.scheme=https"
-        - "traefik.http.routers.xiomara.middlewares=xiomara-https-redirect"
-        - "traefik.http.routers.xiomara-secure.entrypoints=https"
-        - "traefik.http.routers.xiomara-secure.rule=Host(`xiomara.byronrm.com`)"
-        - "traefik.http.routers.xiomara-secure.tls=true"
-        - "traefik.http.routers.xiomara-secure.tls.certresolver=http"
-        - "traefik.http.routers.xiomara-secure.service=xiomara"
-        - "traefik.http.services.xiomara.loadbalancer.server.port=5000"
+        - "traefik.http.routers.anthony.entrypoints=http"
+        - "traefik.http.routers.anthony.rule=Host(`anthony.byronrm.com`)"
+        - "traefik.http.middlewares.anthony-https-redirect.redirectscheme.scheme=https"
+        - "traefik.http.routers.anthony.middlewares=anthony-https-redirect"
+        - "traefik.http.routers.anthony-secure.entrypoints=https"
+        - "traefik.http.routers.anthony-secure.rule=Host(`anthony.byronrm.com`)"
+        - "traefik.http.routers.anthony-secure.tls=true"
+        - "traefik.http.routers.anthony-secure.tls.certresolver=http"
+        - "traefik.http.routers.anthony-secure.service=anthony"
+        - "traefik.http.services.anthony.loadbalancer.server.port=5000"
         - "traefik.docker.network=traefik-public"
 
 networks:
